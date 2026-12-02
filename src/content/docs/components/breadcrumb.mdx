@@ -1,0 +1,132 @@
+---
+title: Breadcrumb
+description: Displays the path to the current resource using tactile pill links, ripple feedback, and tonal active states.
+---
+
+<ComponentPreview name="p-breadcrumb-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @taut-ui/breadcrumb
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @base-ui/react class-variance-authority lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="breadcrumb" title="components/ui/breadcrumb.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+```
+
+```tsx
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Home</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/docs/components/button">Components</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+## Examples
+
+### Contained
+
+<ComponentPreview name="p-breadcrumb-2" />
+
+### Custom Separator
+
+<ComponentPreview name="p-breadcrumb-3" />
+
+### Collapsed with Menu
+
+<ComponentPreview name="p-breadcrumb-4" />
+
+## API Reference
+
+### Breadcrumb
+
+Root navigation container with `aria-label="breadcrumb"`.
+
+### BreadcrumbList
+
+Ordered list (`<ol>`) container for breadcrumb items.
+
+| Prop        | Type                       | Default     | Description                                       |
+| ----------- | -------------------------- | ----------- | ------------------------------------------------- |
+| `variant`   | `"default" \| "contained"` | `"default"` | Renders loose pill items or a contained pill rail |
+| `className` | `string`                   | -           | Additional CSS classes                            |
+| `...props`  | `React.ComponentProps<"ol">` | -         | All standard ordered list props                   |
+
+### BreadcrumbItem
+
+Individual breadcrumb list item (`<li>`).
+
+### BreadcrumbLink
+
+Tactile pill link with `Ripple` feedback and Base UI `useRender` support for Next.js `Link` or custom elements.
+
+| Prop        | Type                             | Default | Description                                        |
+| ----------- | -------------------------------- | ------- | -------------------------------------------------- |
+| `render`    | `ReactElement \| RenderFunction` | -       | Render as a different element (e.g. Next.js `Link`) |
+| `className` | `string`                         | -       | Additional CSS classes                             |
+| `...props`  | `useRender.ComponentProps<"a">`  | -       | All standard anchor props                          |
+
+### BreadcrumbPage
+
+Non-interactive tonal pill representing the current page (`aria-current="page"`). Adapts to `bg-primary` inside `variant="contained"`.
+
+### BreadcrumbSeparator
+
+Visual separator between items. Defaults to a chevron icon and accepts custom children (such as a slash or icon).
+
+### BreadcrumbEllipsis
+
+Compact ellipsis indicator for collapsed breadcrumb segments. Composes cleanly with `Menu` and `Button`.
