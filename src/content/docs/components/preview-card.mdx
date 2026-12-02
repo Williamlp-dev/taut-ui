@@ -1,0 +1,127 @@
+---
+title: Preview Card
+description: A floating tonal card that appears when hovering or focusing a link, offering a rich preview with spring entrance motion.
+links:
+  doc: https://base-ui.com/react/components/preview-card#api-reference
+---
+
+<ComponentPreview name="p-preview-card-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @taut-ui/preview-card
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @base-ui/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="preview-card" title="components/ui/preview-card.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  PreviewCard,
+  PreviewCardPopup,
+  PreviewCardTrigger,
+} from "@/components/ui/preview-card"
+```
+
+```tsx
+<PreviewCard>
+  <PreviewCardTrigger href="https://taut-ui.com">
+    @taut-ui
+  </PreviewCardTrigger>
+  <PreviewCardPopup>
+    <p className="font-medium text-foreground">Taut UI</p>
+    <p className="text-muted-foreground text-xs">
+      Accessible React components with spring motion.
+    </p>
+  </PreviewCardPopup>
+</PreviewCard>
+```
+
+## Examples
+
+### Custom Delay & Placement
+
+<ComponentPreview name="p-preview-card-2" />
+
+### Shared Handle
+
+<ComponentPreview name="p-preview-card-3" />
+
+## API Reference
+
+### PreviewCard
+
+Alias for `PreviewCard.Root` from Base UI. Also exported as `HoverCard`. Manages open state and optional shared handles.
+
+| Prop           | Type                              | Default | Description                                        |
+| -------------- | --------------------------------- | ------- | -------------------------------------------------- |
+| `open`         | `boolean`                         | -       | Controlled open state                              |
+| `defaultOpen`  | `boolean`                         | `false` | Initial uncontrolled open state                    |
+| `onOpenChange` | `(open: boolean) => void`         | -       | Called when the preview card opens or closes       |
+| `handle`       | `PreviewCardHandle<Payload>`      | -       | Connects detached triggers created via `PreviewCardCreateHandle` |
+| `...props`     | Base UI Preview Card Root props   | -       | All other Preview Card Root props are supported    |
+
+### PreviewCardTrigger
+
+A link (`<a>`) that opens the preview card on hover or focus. Also exported as `HoverCardTrigger`.
+
+| Prop         | Type                               | Default | Description                                            |
+| ------------ | ---------------------------------- | ------- | ------------------------------------------------------ |
+| `delay`      | `number`                           | `300`   | Delay in milliseconds before opening                   |
+| `closeDelay` | `number`                           | `300`   | Delay in milliseconds before closing                   |
+| `handle`     | `PreviewCardHandle<Payload>`       | -       | Handle linking this trigger to a shared `PreviewCard`  |
+| `payload`    | `Payload`                          | -       | Data passed to the preview card render function        |
+| `className`  | `string`                           | -       | Additional CSS classes                                 |
+| `...props`   | Base UI Preview Card Trigger props | -       | All standard preview card trigger props                |
+
+### PreviewCardCreateHandle / PreviewCardPortal
+
+Re-exports of Base UI `PreviewCard.createHandle` (for sharing one preview card across multiple detached triggers) and `PreviewCard.Portal`.
+
+### PreviewCardPopup
+
+The positioned floating card rendered inside a portal with spring entrance motion. Also exported as `PreviewCardContent` and `HoverCardContent`.
+
+| Prop          | Type                                      | Default    | Description                                  |
+| ------------- | ----------------------------------------- | ---------- | -------------------------------------------- |
+| `side`        | `"top" \| "bottom" \| "left" \| "right"`  | `"bottom"` | Preferred side relative to the anchor        |
+| `align`       | `"start" \| "center" \| "end"`            | `"center"` | Alignment along the chosen side              |
+| `sideOffset`  | `number`                                  | `8`        | Distance in pixels from the anchor           |
+| `alignOffset` | `number`                                  | `0`        | Offset along the alignment axis              |
+| `anchor`      | `PreviewCard.Positioner.Props["anchor"]`  | -          | Custom anchor element                        |
+| `portalProps` | `PreviewCard.Portal.Props`                | -          | Props forwarded to the internal portal       |
+| `className`   | `string`                                  | -          | Additional CSS classes                       |
+| `...props`    | Base UI Preview Card Popup props          | -          | All standard preview card popup props        |
