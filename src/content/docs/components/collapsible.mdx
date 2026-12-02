@@ -1,0 +1,118 @@
+---
+title: Collapsible
+description: An interactive panel that expands and collapses with spring-based height and opacity transitions.
+links:
+  doc: https://base-ui.com/react/components/collapsible#api-reference
+---
+
+<ComponentPreview name="p-collapsible-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @taut-ui/collapsible
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @base-ui/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="collapsible" title="components/ui/collapsible.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+```
+
+```tsx
+<Collapsible>
+  <CollapsibleTrigger>Toggle details</CollapsibleTrigger>
+  <CollapsiblePanel>
+    <p className="pt-2 text-muted-foreground text-sm">
+      Expandable content revealed with spring motion.
+    </p>
+  </CollapsiblePanel>
+</Collapsible>
+```
+
+## Examples
+
+### Controlled
+
+<ComponentPreview name="p-collapsible-2" />
+
+### Card Frame
+
+<ComponentPreview name="p-collapsible-3" />
+
+### Hidden Until Found
+
+<ComponentPreview name="p-collapsible-4" />
+
+## API Reference
+
+### Collapsible
+
+Wraps `Collapsible.Root` from Base UI. Groups all parts of the collapsible and manages open state.
+
+| Prop           | Type                        | Default | Description                                                          |
+| -------------- | --------------------------- | ------- | -------------------------------------------------------------------- |
+| `open`         | `boolean`                   | -       | Controlled open state of the collapsible panel                       |
+| `defaultOpen`  | `boolean`                   | `false` | Initial open state when uncontrolled                                 |
+| `onOpenChange` | `(open: boolean) => void`   | -       | Called when the panel is opened or closed                            |
+| `disabled`     | `boolean`                   | `false` | Whether the component ignores user interaction                       |
+| `className`    | `string`                    | -       | Additional CSS classes                                               |
+| `...props`     | Base UI Collapsible Root props | -    | All other Collapsible Root props are supported                       |
+
+### CollapsibleTrigger
+
+A button that opens and closes the collapsible panel. Composes cleanly with `Button` via the `render` prop and exposes `data-panel-open` for animating indicators.
+
+| Prop        | Type                              | Description                             |
+| ----------- | --------------------------------- | --------------------------------------- |
+| `render`    | `ReactElement \| RenderFunction`  | Replaces or composes the trigger element |
+| `className` | `string`                          | Additional CSS classes                  |
+| `...props`  | Base UI Collapsible Trigger props | All standard collapsible trigger props  |
+
+### CollapsiblePanel
+
+The collapsible content container with spring-based height and opacity transitions (`prefers-reduced-motion` aware). Also exported as `CollapsibleContent`.
+
+| Prop               | Type                            | Default | Description                                                               |
+| ------------------ | ------------------------------- | ------- | ------------------------------------------------------------------------- |
+| `keepMounted`      | `boolean`                       | `false` | Keeps the panel mounted in the DOM while closed                           |
+| `hiddenUntilFound` | `boolean`                       | `false` | Uses `hidden="until-found"` so browser find-in-page can reveal the panel  |
+| `className`        | `string`                        | -       | Additional CSS classes                                                    |
+| `...props`         | Base UI Collapsible Panel props | -       | All standard collapsible panel props                                      |
