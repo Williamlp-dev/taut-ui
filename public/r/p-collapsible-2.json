@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "p-collapsible-2",
+  "description": "Collapsible — Controlled",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://taut-ui.com/r/badge.json",
+    "https://taut-ui.com/r/button.json",
+    "https://taut-ui.com/r/collapsible.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/default/particles/p-collapsible-2.tsx",
+      "content": "\"use client\";\n\nimport { ChevronDownIcon } from \"lucide-react\";\nimport * as React from \"react\";\nimport { Badge } from \"@/registry/default/ui/badge\";\nimport { Button } from \"@/registry/default/ui/button\";\nimport {\n  Collapsible,\n  CollapsiblePanel,\n  CollapsibleTrigger,\n} from \"@/registry/default/ui/collapsible\";\n\nexport default function Particle() {\n  const [open, setOpen] = React.useState(false);\n\n  return (\n    <Collapsible className=\"w-full\" onOpenChange={setOpen} open={open}>\n      <div className=\"flex items-center justify-between gap-3\">\n        <div className=\"flex items-center gap-2\">\n          <span className=\"font-medium text-sm\">Release notes</span>\n          <Badge size=\"sm\" variant={open ? \"success\" : \"secondary\"}>\n            {open ? \"Open\" : \"Closed\"}\n          </Badge>\n        </div>\n        <CollapsibleTrigger\n          aria-label=\"Toggle release notes\"\n          render={<Button size=\"icon-sm\" variant=\"outline\" />}\n        >\n          <ChevronDownIcon className=\"size-4 in-data-panel-open:rotate-180 transition-transform duration-200\" />\n        </CollapsibleTrigger>\n      </div>\n      <CollapsiblePanel>\n        <p className=\"pt-3 text-muted-foreground text-sm leading-6\">\n          Added spring-based height transitions, tactile corner morphing, and\n          accessible Base UI primitives with zero external animation libraries.\n        </p>\n      </CollapsiblePanel>\n    </Collapsible>\n  );\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "categories": [
+    "badge",
+    "button",
+    "collapsible"
+  ],
+  "type": "registry:example"
+}

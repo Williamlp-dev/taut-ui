@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "p-breadcrumb-4",
+  "description": "Breadcrumb — Collapsed with Menu",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://taut-ui.com/r/breadcrumb.json",
+    "https://taut-ui.com/r/button.json",
+    "https://taut-ui.com/r/menu.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/default/particles/p-breadcrumb-4.tsx",
+      "content": "import {\n  Breadcrumb,\n  BreadcrumbEllipsis,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbList,\n  BreadcrumbPage,\n  BreadcrumbSeparator,\n} from \"@/registry/default/ui/breadcrumb\";\nimport { Button } from \"@/registry/default/ui/button\";\nimport {\n  Menu,\n  MenuItem,\n  MenuPopup,\n  MenuTrigger,\n} from \"@/registry/default/ui/menu\";\n\nexport default function Particle() {\n  return (\n    <Breadcrumb>\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink>Home</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem>\n          <Menu>\n            <MenuTrigger\n              aria-label=\"Toggle collapsed links\"\n              render={<Button size=\"icon-xs\" variant=\"ghost\" />}\n            >\n              <BreadcrumbEllipsis />\n            </MenuTrigger>\n            <MenuPopup align=\"start\">\n              <MenuItem>Documentation</MenuItem>\n              <MenuItem>Theming</MenuItem>\n              <MenuItem>Particles</MenuItem>\n            </MenuPopup>\n          </Menu>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem>\n          <BreadcrumbLink>Components</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem>\n          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  );\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "categories": [
+    "breadcrumb",
+    "button",
+    "menu"
+  ],
+  "type": "registry:example"
+}

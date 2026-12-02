@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "p-preview-card-3",
+  "description": "Preview Card — Shared Handle",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://taut-ui.com/r/badge.json",
+    "https://taut-ui.com/r/preview-card.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/default/particles/p-preview-card-3.tsx",
+      "content": "\"use client\";\n\nimport { Badge } from \"@/registry/default/ui/badge\";\nimport {\n  PreviewCard,\n  PreviewCardCreateHandle,\n  PreviewCardPopup,\n  PreviewCardTrigger,\n} from \"@/registry/default/ui/preview-card\";\n\ninterface Resource {\n  name: string;\n  tag: string;\n  href: string;\n  summary: string;\n}\n\nconst resources: Record<\"baseUi\" | \"tailwind\", Resource> = {\n  baseUi: {\n    href: \"https://base-ui.com\",\n    name: \"Base UI\",\n    summary:\n      \"Unstyled, accessible primitives with focus management and keyboard navigation built in.\",\n    tag: \"Primitives\",\n  },\n  tailwind: {\n    href: \"https://tailwindcss.com\",\n    name: \"Tailwind CSS\",\n    summary:\n      \"Utility-first CSS framework with native CSS variables, OKLCH tokens, and v4 performance.\",\n    tag: \"Styling\",\n  },\n};\n\nconst resourceHandle = PreviewCardCreateHandle<Resource>();\n\nexport default function Particle() {\n  return (\n    <p className=\"text-center text-muted-foreground text-sm leading-6\">\n      Taut UI pairs{\" \"}\n      <PreviewCardTrigger\n        className=\"font-medium text-foreground underline underline-offset-4\"\n        delay={250}\n        handle={resourceHandle}\n        href={resources.baseUi.href}\n        payload={resources.baseUi}\n        rel=\"noreferrer\"\n        target=\"_blank\"\n      >\n        Base UI\n      </PreviewCardTrigger>{\" \"}\n      with{\" \"}\n      <PreviewCardTrigger\n        className=\"font-medium text-foreground underline underline-offset-4\"\n        delay={250}\n        handle={resourceHandle}\n        href={resources.tailwind.href}\n        payload={resources.tailwind}\n        rel=\"noreferrer\"\n        target=\"_blank\"\n      >\n        Tailwind CSS\n      </PreviewCardTrigger>{\" \"}\n      for tactile components.\n      <PreviewCard handle={resourceHandle}>\n        {({ payload }) => (\n          <PreviewCardPopup>\n            {payload && (\n              <>\n                <div className=\"flex items-center justify-between gap-2\">\n                  <span className=\"font-medium text-foreground\">\n                    {payload.name}\n                  </span>\n                  <Badge size=\"sm\" variant=\"secondary\">\n                    {payload.tag}\n                  </Badge>\n                </div>\n                <p className=\"text-muted-foreground text-xs leading-5\">\n                  {payload.summary}\n                </p>\n              </>\n            )}\n          </PreviewCardPopup>\n        )}\n      </PreviewCard>\n    </p>\n  );\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "categories": [
+    "badge",
+    "preview card"
+  ],
+  "type": "registry:example"
+}

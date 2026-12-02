@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "p-pagination-1",
+  "description": "Basic pagination",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://taut-ui.com/r/pagination.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/default/particles/p-pagination-1.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport {\n  Pagination,\n  PaginationContent,\n  PaginationItem,\n  PaginationLink,\n  PaginationNext,\n  PaginationPrevious,\n} from \"@/registry/default/ui/pagination\";\n\nconst pages = [1, 2, 3, 4, 5];\n\nexport default function Particle() {\n  const [page, setPage] = React.useState(2);\n\n  return (\n    <Pagination>\n      <PaginationContent>\n        <PaginationItem>\n          <PaginationPrevious\n            onClick={() => setPage((current) => Math.max(1, current - 1))}\n            render={<button disabled={page === 1} type=\"button\" />}\n          />\n        </PaginationItem>\n        {pages.map((item) => (\n          <PaginationItem key={item}>\n            <PaginationLink\n              isActive={item === page}\n              onClick={() => setPage(item)}\n              render={<button type=\"button\" />}\n            >\n              {item}\n            </PaginationLink>\n          </PaginationItem>\n        ))}\n        <PaginationItem>\n          <PaginationNext\n            onClick={() =>\n              setPage((current) => Math.min(pages.length, current + 1))\n            }\n            render={<button disabled={page === pages.length} type=\"button\" />}\n          />\n        </PaginationItem>\n      </PaginationContent>\n    </Pagination>\n  );\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "categories": [
+    "pagination"
+  ],
+  "type": "registry:example"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "p-preview-card-1",
+  "description": "Basic preview card",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://taut-ui.com/r/avatar.json",
+    "https://taut-ui.com/r/preview-card.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/default/particles/p-preview-card-1.tsx",
+      "content": "import {\n  Avatar,\n  AvatarFallback,\n  AvatarImage,\n} from \"@/registry/default/ui/avatar\";\nimport {\n  PreviewCard,\n  PreviewCardPopup,\n  PreviewCardTrigger,\n} from \"@/registry/default/ui/preview-card\";\n\nexport default function Particle() {\n  return (\n    <p className=\"text-muted-foreground text-sm\">\n      Built and maintained by{\" \"}\n      <PreviewCard>\n        <PreviewCardTrigger\n          className=\"font-medium text-foreground underline underline-offset-4\"\n          href=\"https://taut-ui.com\"\n          rel=\"noreferrer\"\n          target=\"_blank\"\n        >\n          @taut-ui\n        </PreviewCardTrigger>\n        <PreviewCardPopup>\n          <div className=\"flex items-center gap-3\">\n            <Avatar>\n              <AvatarImage\n                alt=\"Taut UI\"\n                src=\"https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=128&h=128&dpr=2&q=80\"\n              />\n              <AvatarFallback>TU</AvatarFallback>\n            </Avatar>\n            <div className=\"flex flex-col\">\n              <span className=\"font-medium text-foreground\">Taut UI</span>\n              <span className=\"text-muted-foreground text-xs\">@taut-ui</span>\n            </div>\n          </div>\n          <p className=\"text-muted-foreground text-xs leading-5\">\n            Accessible React components built on Base UI and Tailwind CSS v4\n            with pure CSS spring motion.\n          </p>\n        </PreviewCardPopup>\n      </PreviewCard>\n      .\n    </p>\n  );\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "categories": [
+    "avatar",
+    "preview card"
+  ],
+  "type": "registry:example"
+}

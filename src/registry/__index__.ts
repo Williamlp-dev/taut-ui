@@ -53,6 +53,16 @@ export const Index: Record<string, unknown> = {
     component: null,
     categories: ["ui"],
   },
+  "breadcrumb": {
+    name: "breadcrumb",
+    description: "breadcrumb (ui)",
+    type: "registry:ui",
+    registryDependencies: ["ripple"],
+    dependencies: ["@base-ui/react","class-variance-authority","lucide-react"],
+    files: [{ path: "src/registry/default/ui/breadcrumb.tsx", type: "registry:ui" }],
+    component: null,
+    categories: ["ui"],
+  },
   "button": {
     name: "button",
     description: "button (ui)",
@@ -90,6 +100,16 @@ export const Index: Record<string, unknown> = {
     registryDependencies: [],
     dependencies: ["@base-ui/react"],
     files: [{ path: "src/registry/default/ui/checkbox.tsx", type: "registry:ui" }],
+    component: null,
+    categories: ["ui"],
+  },
+  "collapsible": {
+    name: "collapsible",
+    description: "collapsible (ui)",
+    type: "registry:ui",
+    registryDependencies: [],
+    dependencies: ["@base-ui/react"],
+    files: [{ path: "src/registry/default/ui/collapsible.tsx", type: "registry:ui" }],
     component: null,
     categories: ["ui"],
   },
@@ -193,6 +213,16 @@ export const Index: Record<string, unknown> = {
     component: null,
     categories: ["ui"],
   },
+  "pagination": {
+    name: "pagination",
+    description: "pagination (ui)",
+    type: "registry:ui",
+    registryDependencies: ["button","morph","ripple"],
+    dependencies: ["@base-ui/react","lucide-react"],
+    files: [{ path: "src/registry/default/ui/pagination.tsx", type: "registry:ui" }],
+    component: null,
+    categories: ["ui"],
+  },
   "popover": {
     name: "popover",
     description: "popover (ui)",
@@ -200,6 +230,16 @@ export const Index: Record<string, unknown> = {
     registryDependencies: [],
     dependencies: ["@base-ui/react","class-variance-authority"],
     files: [{ path: "src/registry/default/ui/popover.tsx", type: "registry:ui" }],
+    component: null,
+    categories: ["ui"],
+  },
+  "preview-card": {
+    name: "preview-card",
+    description: "preview card (ui)",
+    type: "registry:ui",
+    registryDependencies: [],
+    dependencies: ["@base-ui/react"],
+    files: [{ path: "src/registry/default/ui/preview-card.tsx", type: "registry:ui" }],
     component: null,
     categories: ["ui"],
   },
@@ -821,6 +861,62 @@ export const Index: Record<string, unknown> = {
     }),
     categories: ["badge"],
   },
+  "p-breadcrumb-1": {
+    name: "p-breadcrumb-1",
+    description: "Basic breadcrumb",
+    type: "registry:example",
+    registryDependencies: ["breadcrumb"],
+    dependencies: ["lucide-react"],
+    files: [{ path: "src/registry/default/particles/p-breadcrumb-1.tsx", type: "registry:example" }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/particles/p-breadcrumb-1");
+      const key = Object.keys(mod).find((k) => typeof mod[k] === "function");
+      return { default: mod.default ?? mod[key] };
+    }),
+    categories: ["breadcrumb"],
+  },
+  "p-breadcrumb-2": {
+    name: "p-breadcrumb-2",
+    description: "Breadcrumb — Contained",
+    type: "registry:example",
+    registryDependencies: ["breadcrumb"],
+    dependencies: ["lucide-react"],
+    files: [{ path: "src/registry/default/particles/p-breadcrumb-2.tsx", type: "registry:example" }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/particles/p-breadcrumb-2");
+      const key = Object.keys(mod).find((k) => typeof mod[k] === "function");
+      return { default: mod.default ?? mod[key] };
+    }),
+    categories: ["breadcrumb"],
+  },
+  "p-breadcrumb-3": {
+    name: "p-breadcrumb-3",
+    description: "Breadcrumb — Custom Separator",
+    type: "registry:example",
+    registryDependencies: ["breadcrumb"],
+    dependencies: ["lucide-react"],
+    files: [{ path: "src/registry/default/particles/p-breadcrumb-3.tsx", type: "registry:example" }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/particles/p-breadcrumb-3");
+      const key = Object.keys(mod).find((k) => typeof mod[k] === "function");
+      return { default: mod.default ?? mod[key] };
+    }),
+    categories: ["breadcrumb"],
+  },
+  "p-breadcrumb-4": {
+    name: "p-breadcrumb-4",
+    description: "Breadcrumb — Collapsed with Menu",
+    type: "registry:example",
+    registryDependencies: ["breadcrumb","button","menu"],
+    dependencies: [],
+    files: [{ path: "src/registry/default/particles/p-breadcrumb-4.tsx", type: "registry:example" }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/particles/p-breadcrumb-4");
+      const key = Object.keys(mod).find((k) => typeof mod[k] === "function");
+      return { default: mod.default ?? mod[key] };
+    }),
+    categories: ["breadcrumb","button","menu"],
+  },
   "p-button-1": {
     name: "p-button-1",
     description: "Basic button",
@@ -1162,6 +1258,66 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["checkbox","checkbox group"],
+  },
+  "p-collapsible-1": {
+    name: "p-collapsible-1",
+    description: "Basic collapsible",
+    type: "registry:example",
+    registryDependencies: ["badge","button","card","collapsible","separator"],
+    dependencies: ["lucide-react"],
+    files: [{ path: "src/registry/default/particles/p-collapsible-1.tsx", type: "registry:example" }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/particles/p-collapsible-1");
+      const key = Object.keys(mod).find((k) => typeof mod[k] === "function");
+      return { default: mod.default ?? mod[key] };
+    }),
+    categories: ["badge","button","card","collapsible","separator"],
+    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-sm" },
+  },
+  "p-collapsible-2": {
+    name: "p-collapsible-2",
+    description: "Collapsible — Controlled",
+    type: "registry:example",
+    registryDependencies: ["badge","button","collapsible"],
+    dependencies: ["lucide-react"],
+    files: [{ path: "src/registry/default/particles/p-collapsible-2.tsx", type: "registry:example" }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/particles/p-collapsible-2");
+      const key = Object.keys(mod).find((k) => typeof mod[k] === "function");
+      return { default: mod.default ?? mod[key] };
+    }),
+    categories: ["badge","button","collapsible"],
+    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-sm" },
+  },
+  "p-collapsible-3": {
+    name: "p-collapsible-3",
+    description: "Collapsible — Card Frame",
+    type: "registry:example",
+    registryDependencies: ["button","card","collapsible","separator"],
+    dependencies: ["lucide-react"],
+    files: [{ path: "src/registry/default/particles/p-collapsible-3.tsx", type: "registry:example" }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/particles/p-collapsible-3");
+      const key = Object.keys(mod).find((k) => typeof mod[k] === "function");
+      return { default: mod.default ?? mod[key] };
+    }),
+    categories: ["button","card","collapsible","separator"],
+    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-sm" },
+  },
+  "p-collapsible-4": {
+    name: "p-collapsible-4",
+    description: "Collapsible — Hidden Until Found",
+    type: "registry:example",
+    registryDependencies: ["button","collapsible"],
+    dependencies: ["lucide-react"],
+    files: [{ path: "src/registry/default/particles/p-collapsible-4.tsx", type: "registry:example" }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/particles/p-collapsible-4");
+      const key = Object.keys(mod).find((k) => typeof mod[k] === "function");
+      return { default: mod.default ?? mod[key] };
+    }),
+    categories: ["button","collapsible"],
+    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-sm" },
   },
   "p-command-1": {
     name: "p-command-1",
@@ -1874,6 +2030,51 @@ export const Index: Record<string, unknown> = {
     categories: ["field","number field"],
     meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64" },
   },
+  "p-pagination-1": {
+    name: "p-pagination-1",
+    description: "Basic pagination",
+    type: "registry:example",
+    registryDependencies: ["pagination"],
+    dependencies: [],
+    files: [{ path: "src/registry/default/particles/p-pagination-1.tsx", type: "registry:example" }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/particles/p-pagination-1");
+      const key = Object.keys(mod).find((k) => typeof mod[k] === "function");
+      return { default: mod.default ?? mod[key] };
+    }),
+    categories: ["pagination"],
+    meta: { className: "**:data-[slot=preview]:w-full" },
+  },
+  "p-pagination-2": {
+    name: "p-pagination-2",
+    description: "Pagination — With Ellipsis",
+    type: "registry:example",
+    registryDependencies: ["pagination"],
+    dependencies: [],
+    files: [{ path: "src/registry/default/particles/p-pagination-2.tsx", type: "registry:example" }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/particles/p-pagination-2");
+      const key = Object.keys(mod).find((k) => typeof mod[k] === "function");
+      return { default: mod.default ?? mod[key] };
+    }),
+    categories: ["pagination"],
+    meta: { className: "**:data-[slot=preview]:w-full" },
+  },
+  "p-pagination-3": {
+    name: "p-pagination-3",
+    description: "Pagination — Compact",
+    type: "registry:example",
+    registryDependencies: ["pagination"],
+    dependencies: [],
+    files: [{ path: "src/registry/default/particles/p-pagination-3.tsx", type: "registry:example" }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/particles/p-pagination-3");
+      const key = Object.keys(mod).find((k) => typeof mod[k] === "function");
+      return { default: mod.default ?? mod[key] };
+    }),
+    categories: ["pagination"],
+    meta: { className: "**:data-[slot=preview]:w-full" },
+  },
   "p-popover-1": {
     name: "p-popover-1",
     description: "Basic popover",
@@ -1929,6 +2130,48 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["button","input","popover"],
+  },
+  "p-preview-card-1": {
+    name: "p-preview-card-1",
+    description: "Basic preview card",
+    type: "registry:example",
+    registryDependencies: ["avatar","preview-card"],
+    dependencies: [],
+    files: [{ path: "src/registry/default/particles/p-preview-card-1.tsx", type: "registry:example" }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/particles/p-preview-card-1");
+      const key = Object.keys(mod).find((k) => typeof mod[k] === "function");
+      return { default: mod.default ?? mod[key] };
+    }),
+    categories: ["avatar","preview card"],
+  },
+  "p-preview-card-2": {
+    name: "p-preview-card-2",
+    description: "Preview Card — Custom Delay & Placement",
+    type: "registry:example",
+    registryDependencies: ["badge","preview-card"],
+    dependencies: [],
+    files: [{ path: "src/registry/default/particles/p-preview-card-2.tsx", type: "registry:example" }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/particles/p-preview-card-2");
+      const key = Object.keys(mod).find((k) => typeof mod[k] === "function");
+      return { default: mod.default ?? mod[key] };
+    }),
+    categories: ["badge","preview card"],
+  },
+  "p-preview-card-3": {
+    name: "p-preview-card-3",
+    description: "Preview Card — Shared Handle",
+    type: "registry:example",
+    registryDependencies: ["badge","preview-card"],
+    dependencies: [],
+    files: [{ path: "src/registry/default/particles/p-preview-card-3.tsx", type: "registry:example" }],
+    component: React.lazy(async () => {
+      const mod = await import("@/registry/default/particles/p-preview-card-3");
+      const key = Object.keys(mod).find((k) => typeof mod[k] === "function");
+      return { default: mod.default ?? mod[key] };
+    }),
+    categories: ["badge","preview card"],
   },
   "p-radio-group-1": {
     name: "p-radio-group-1",

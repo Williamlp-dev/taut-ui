@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "p-collapsible-3",
+  "description": "Collapsible — Card Frame",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://taut-ui.com/r/button.json",
+    "https://taut-ui.com/r/card.json",
+    "https://taut-ui.com/r/collapsible.json",
+    "https://taut-ui.com/r/separator.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/default/particles/p-collapsible-3.tsx",
+      "content": "import { ChevronDownIcon } from \"lucide-react\";\nimport { Button } from \"@/registry/default/ui/button\";\nimport {\n  CardFrame,\n  CardFrameAction,\n  CardFrameDescription,\n  CardFrameHeader,\n  CardFramePanel,\n  CardFrameTitle,\n} from \"@/registry/default/ui/card\";\nimport {\n  Collapsible,\n  CollapsiblePanel,\n  CollapsibleTrigger,\n} from \"@/registry/default/ui/collapsible\";\nimport { Separator } from \"@/registry/default/ui/separator\";\n\nconst checks = [\n  { label: \"Type check\", status: \"Passed\" },\n  { label: \"Registry build\", status: \"Passed\" },\n  { label: \"Bundle size\", status: \"1.2 kB\" },\n];\n\nexport default function Particle() {\n  return (\n    <CardFrame className=\"w-full\">\n      <Collapsible defaultOpen>\n        <CardFrameHeader>\n          <CardFrameTitle>Production deploy</CardFrameTitle>\n          <CardFrameDescription>3 checks completed in 42s</CardFrameDescription>\n          <CardFrameAction>\n            <CollapsibleTrigger\n              aria-label=\"Toggle deployment checks\"\n              render={<Button size=\"icon-sm\" variant=\"ghost\" />}\n            >\n              <ChevronDownIcon className=\"size-4 in-data-panel-open:rotate-180 transition-transform duration-200\" />\n            </CollapsibleTrigger>\n          </CardFrameAction>\n        </CardFrameHeader>\n        <CollapsiblePanel>\n          <CardFramePanel className=\"py-2\">\n            {checks.map((check, index) => (\n              <div key={check.label}>\n                {index > 0 && <Separator />}\n                <div className=\"flex items-center justify-between py-2.5 text-sm\">\n                  <span>{check.label}</span>\n                  <span className=\"font-mono text-muted-foreground text-xs\">\n                    {check.status}\n                  </span>\n                </div>\n              </div>\n            ))}\n          </CardFramePanel>\n        </CollapsiblePanel>\n      </Collapsible>\n    </CardFrame>\n  );\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "categories": [
+    "button",
+    "card",
+    "collapsible",
+    "separator"
+  ],
+  "type": "registry:example"
+}

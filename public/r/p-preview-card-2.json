@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "p-preview-card-2",
+  "description": "Preview Card — Custom Delay & Placement",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://taut-ui.com/r/badge.json",
+    "https://taut-ui.com/r/preview-card.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/default/particles/p-preview-card-2.tsx",
+      "content": "import { Badge } from \"@/registry/default/ui/badge\";\nimport {\n  PreviewCard,\n  PreviewCardPopup,\n  PreviewCardTrigger,\n} from \"@/registry/default/ui/preview-card\";\n\nexport default function Particle() {\n  return (\n    <p className=\"text-muted-foreground text-sm\">\n      Hover{\" \"}\n      <PreviewCard>\n        <PreviewCardTrigger\n          className=\"font-medium text-foreground underline underline-offset-4\"\n          closeDelay={150}\n          delay={200}\n          href=\"https://base-ui.com\"\n          rel=\"noreferrer\"\n          target=\"_blank\"\n        >\n          @base-ui/react\n        </PreviewCardTrigger>\n        <PreviewCardPopup side=\"top\">\n          <div className=\"flex items-center justify-between gap-2\">\n            <span className=\"font-medium font-mono text-foreground text-xs\">\n              @base-ui/react\n            </span>\n            <Badge size=\"sm\" variant=\"secondary\">\n              v1.9.0\n            </Badge>\n          </div>\n          <p className=\"text-muted-foreground text-xs leading-5\">\n            Unstyled, accessible React component primitives for building design\n            systems and web applications.\n          </p>\n        </PreviewCardPopup>\n      </PreviewCard>{\" \"}\n      for a faster top-aligned preview.\n    </p>\n  );\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "categories": [
+    "badge",
+    "preview card"
+  ],
+  "type": "registry:example"
+}
