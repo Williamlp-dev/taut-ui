@@ -1,0 +1,132 @@
+---
+title: Pagination
+description: Navigation controls for moving between pages with circular pill buttons, ripple feedback, and flexible element rendering.
+---
+
+<ComponentPreview name="p-pagination-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @taut-ui/pagination
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @base-ui/react lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="pagination" title="components/ui/pagination.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
+```
+
+```tsx
+<Pagination>
+  <PaginationContent>
+    <PaginationItem>
+      <PaginationPrevious href="#" />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="#">1</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="#" isActive>
+        2
+      </PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="#">3</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationEllipsis />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationNext href="#" />
+    </PaginationItem>
+  </PaginationContent>
+</Pagination>
+```
+
+## Examples
+
+### With Ellipsis
+
+<ComponentPreview name="p-pagination-2" />
+
+### Compact
+
+<ComponentPreview name="p-pagination-3" />
+
+## API Reference
+
+### Pagination
+
+Root `<nav aria-label="pagination">` landmark container.
+
+| Prop        | Type                      | Description            |
+| ----------- | ------------------------- | ---------------------- |
+| `className` | `string`                  | Additional CSS classes |
+| `...props`  | `React.ComponentProps<"nav">` | All standard `<nav>` props |
+
+### PaginationContent / PaginationItem
+
+Semantic list container (`<ul>`) and list item (`<li>`) wrappers for pagination controls.
+
+### PaginationLink
+
+Interactive page link rendered as `<a>` by default, with Base UI `useRender` support for Next.js `Link` or `<button>`. Includes ripple feedback and circular pill styling.
+
+| Prop        | Type                               | Default     | Description                                       |
+| ----------- | ---------------------------------- | ----------- | ------------------------------------------------- |
+| `isActive`  | `boolean`                          | `false`     | Marks the current page with `aria-current="page"` and morphs to a squircle |
+| `morph`     | `boolean`                          | `true`      | Enables tactile press and active-state corner morphing                     |
+| `size`      | `ButtonProps["size"]`              | `"icon-sm"` | Size token from `tautSize`                        |
+| `render`    | `ReactElement \| RenderFunction`   | -           | Replaces the underlying element (e.g. `<Link />` or `<button />`) |
+| `className` | `string`                           | -           | Additional CSS classes                            |
+| `...props`  | `useRender.ComponentProps<"a">`    | -           | All standard anchor props                         |
+
+### PaginationPrevious / PaginationNext
+
+Pre-configured `PaginationLink` controls (`morph={false}` by default) with directional chevrons. Collapse to circular icon buttons on small screens.
+
+### PaginationEllipsis
+
+Non-interactive indicator (`...`) representing skipped pages, with screen-reader text.
