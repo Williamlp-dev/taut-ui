@@ -1,20 +1,19 @@
 @import "tailwindcss";
 @import "fumadocs-ui/css/shadcn.css";
 @import "fumadocs-ui/css/preset.css";
-@import "./docs.css";
 
 @source "../../node_modules/fumadocs-ui/dist/**/*.js";
 @source "../../node_modules/@fumadocs/base-ui/dist/**/*.js";
 @source "../**/*.{ts,tsx}";
 @source not inline("[&_::highlight(fd-search)]:text-fd-primary [&_::highlight(fd-search)]:underline");
 
-@custom-variant dark (&:is(.dark, .dark *, .taut, .taut *));
+@custom-variant dark (&:is(.dark, .dark *));
 @custom-variant fixed (&:is(.layout-fixed *));
 
 @theme inline {
-  --font-sans: var(--font-sans);
-  --font-heading: var(--font-sans);
-  --font-mono: var(--font-mono);
+  --font-sans: var(--font-app-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-app-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-app-mono), ui-monospace, SFMono-Regular, monospace;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -79,7 +78,6 @@
 }
 
 :root,
-.taut,
 .light,
 .dark {
   --header-height: 4rem;
@@ -87,60 +85,6 @@
 }
 
 :root,
-.taut {
-  color-scheme: dark;
-
-  --background: oklch(0.19 0.009 255.6);
-  --foreground: oklch(0.914 0.008 278.6);
-  --card: oklch(0.242 0.009 255.6);
-  --card-foreground: oklch(0.914 0.008 278.6);
-  --popover: oklch(0.284 0.01 260.7);
-  --popover-foreground: oklch(0.914 0.008 278.6);
-
-  --primary: oklch(0.827 0.085 253.6);
-  --primary-foreground: oklch(0.31 0.084 248.2);
-  --secondary: oklch(0.397 0.032 253.8);
-  --secondary-foreground: oklch(0.913 0.03 260.7);
-  --muted: oklch(0.284 0.01 260.7);
-  --muted-foreground: oklch(0.829 0.012 264.5);
-  --accent: oklch(0.328 0.01 260.7);
-  --accent-foreground: oklch(0.914 0.008 278.6);
-
-  --destructive: oklch(0.838 0.089 26.8);
-  --destructive-foreground: oklch(0.328 0.134 27.3);
-  --destructive-container: oklch(0.417 0.17 27.4);
-  --destructive-container-foreground: oklch(0.918 0.042 25.2);
-  --info: oklch(0.834 0.058 313.1);
-  --info-foreground: oklch(0.316 0.058 310.1);
-  --success: oklch(0.823 0.035 152);
-  --success-foreground: oklch(0.307 0.035 155.3);
-  --warning: oklch(0.831 0.115 77.7);
-  --warning-foreground: oklch(0.313 0.065 77.8);
-
-  --border: oklch(0.397 0.013 261.7);
-  --input: oklch(0.656 0.013 264.5 / 0.5);
-  --ring: oklch(0.827 0.085 253.6);
-
-  --chart-1: oklch(0.827 0.085 253.6);
-  --chart-2: oklch(0.834 0.058 313.1);
-  --chart-3: oklch(0.823 0.035 152);
-  --chart-4: oklch(0.838 0.089 26.8);
-  --chart-5: oklch(0.831 0.115 77.7);
-
-  --sidebar: oklch(0.163 0.012 260.6);
-  --sidebar-foreground: oklch(0.914 0.008 278.6);
-  --sidebar-primary: oklch(0.827 0.085 253.6);
-  --sidebar-primary-foreground: oklch(0.31 0.084 248.2);
-  --sidebar-accent: oklch(0.242 0.009 255.6);
-  --sidebar-accent-foreground: oklch(0.913 0.03 260.7);
-  --sidebar-border: oklch(0.397 0.013 261.7);
-  --sidebar-ring: oklch(0.827 0.085 253.6);
-
-  --code: oklch(0.242 0.009 255.6);
-  --code-foreground: oklch(0.914 0.008 278.6);
-  --code-highlight: oklch(0.328 0.01 260.7);
-}
-
 .light {
   color-scheme: light;
 
@@ -282,14 +226,172 @@
     scrollbar-gutter: stable;
   }
 
-  code,
-  kbd,
-  samp,
-  pre {
-    font-family: var(--font-mono);
+  pre,
+  code {
+    font-family: var(--font-app-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+
+  kbd {
+    font-family: var(--font-app-sans), ui-sans-serif, system-ui, sans-serif;
   }
 }
 
 @utility container {
   @apply mx-auto max-w-[1440px] px-4 lg:px-6;
+}
+
+@layer components {
+  .steps {
+    &:first-child {
+      @apply !mt-0;
+    }
+
+    &:first-child > h3:first-child {
+      @apply !mt-0;
+    }
+
+    > h3 {
+      @apply !mt-16;
+    }
+
+    > h3 + p {
+      @apply !mt-2;
+    }
+  }
+
+  [data-rehype-pretty-code-figure] {
+    background-color: var(--code);
+    color: var(--code-foreground);
+    border-radius: var(--radius-xl);
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--border);
+    margin-top: calc(var(--spacing) * 6);
+    overflow: hidden;
+    outline: none;
+    position: relative;
+
+    &:has([data-rehype-pretty-code-title]) [data-slot="copy-button"] {
+      top: calc(var(--spacing) * 1.5);
+    }
+
+    :where(*[data-tab="code"]) & {
+      border-width: 0px;
+      margin-top: 0;
+      border-radius: 0;
+      height: 100%;
+    }
+  }
+
+  [data-rehype-pretty-code-title] {
+    min-height: calc(var(--spacing) * 11);
+    border-bottom: 1px solid color-mix(in oklab, var(--border) 64%, transparent);
+    padding-block: calc(var(--spacing) * 2.5);
+    padding-inline: calc(var(--spacing) * 4);
+    font-family: var(--font-app-mono), ui-monospace, SFMono-Regular, monospace;
+    color: var(--code-foreground);
+    font-size: 0.8125rem;
+  }
+
+  [data-line-numbers] {
+    display: grid;
+    min-width: 100%;
+    white-space: pre;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    counter-reset: line;
+    box-decoration-break: clone;
+    font-family: var(--font-app-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+
+  [data-line-numbers] [data-line]::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: calc(var(--spacing) * 16);
+    padding-right: calc(var(--spacing) * 6);
+    text-align: right;
+    color: var(--muted-foreground);
+    background-color: var(--code);
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    user-select: none;
+  }
+
+  [data-line-numbers] [data-highlighted-line][data-line]::before {
+    background-color: color-mix(in oklab, var(--code) 96%, var(--foreground));
+  }
+
+  [data-line] {
+    padding-top: calc(var(--spacing) * 0.5);
+    padding-bottom: calc(var(--spacing) * 0.5);
+    min-height: calc(var(--spacing) * 5);
+    width: 100%;
+    display: inline-block;
+  }
+
+  [data-line] span {
+    color: var(--shiki-light);
+
+    @variant dark {
+      color: var(--shiki-dark);
+    }
+  }
+
+  [data-highlighted-line],
+  [data-highlighted-chars] {
+    position: relative;
+    background-color: var(--code-highlight);
+  }
+
+  [data-highlighted-line]::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    content: "";
+    background-color: color-mix(
+      in oklab,
+      var(--muted-foreground) 50%,
+      transparent
+    );
+  }
+
+  [data-highlighted-chars] {
+    border-radius: var(--radius-sm);
+    padding-inline: 0.3rem;
+    padding-block: 0.1rem;
+    font-family: var(--font-app-mono), ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.8rem;
+  }
+
+  .highlighted-word {
+    position: relative;
+    padding: 0;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      border-radius: var(--radius-xs);
+      pointer-events: none;
+    }
+
+    + .highlighted-word::before {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    &:has(+ .highlighted-word)::before {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      right: 2px;
+    }
+  }
 }

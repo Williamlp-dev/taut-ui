@@ -19,7 +19,7 @@ export function ThemeProvider({
         defaultTheme: "system",
         disableTransitionOnChange: false,
         enableSystem: true,
-        themes: ["light", "dark", "system"],
+        themes: ["light", "dark"],
       }}
       {...props}
     >

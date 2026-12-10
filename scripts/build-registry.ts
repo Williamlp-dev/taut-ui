@@ -65,19 +65,16 @@ const S = "**:data-[slot=preview]";
 const FULL = `${S}:w-full`;
 const FIELD_W = `${FULL} ${S}:max-w-64`;
 const WIDE_FIELD_W = `${FULL} ${S}:max-w-80`;
-const CENTERED = `${FULL} ${S}:flex ${S}:justify-center`;
 const TABS_VERTICAL = `${FULL} sm:${S}:max-w-80`;
 
 const GROUP_PREVIEW_CLASS: Record<string, string> = {
   accordion: `${FULL} sm:${S}:max-w-[80%]`,
   alert: FULL,
   autocomplete: FIELD_W,
-  card: CENTERED,
   collapsible: `${FULL} ${S}:max-w-sm`,
   combobox: FIELD_W,
   "context-menu": `${FULL} ${S}:max-w-sm`,
   "date-picker": FIELD_W,
-  empty: CENTERED,
   field: FIELD_W,
   fieldset: FIELD_W,
   form: FIELD_W,
@@ -88,10 +85,7 @@ const GROUP_PREVIEW_CLASS: Record<string, string> = {
   "number-field": FIELD_W,
   pagination: FULL,
   progress: FIELD_W,
-  "scroll-area": CENTERED,
   select: FIELD_W,
-  separator: CENTERED,
-  skeleton: CENTERED,
   slider: FIELD_W,
   table: FULL,
   textarea: FIELD_W,

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDownIcon } from "lucide-react";
+import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import * as React from "react";
 import { Button } from "@/registry/default/ui/button";
 import { Separator } from "@/registry/default/ui/separator";
@@ -57,12 +57,12 @@ export function CodeCollapsibleWrapper({
   return (
     <div
       className={cn(
-        "group/collapsible [&_figure]:!mt-0 relative mt-6",
+        "group/collapsible [&_figure]:!mt-0 relative mt-6 [&_figcaption[data-rehype-pretty-code-title]]:pe-32",
         className,
       )}
       {...props}
     >
-      <div className="absolute top-1.5 right-10 z-10 flex h-8 items-center">
+      <div className="absolute top-1.5 right-10 z-10 flex h-8 items-center bg-code ps-1">
         <Button
           aria-controls={regionId}
           aria-expanded={expanded}
@@ -87,8 +87,10 @@ export function CodeCollapsibleWrapper({
       </div>
 
       {!expanded ? (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-24 items-end justify-center rounded-b-xl bg-gradient-to-t from-code via-code/85 to-transparent pb-4">
+        <div className="pointer-events-none absolute inset-x-px bottom-px z-10 flex h-24 items-end justify-center rounded-b-xl bg-gradient-to-t from-code via-code/85 to-transparent pb-4">
           <Button
+            aria-controls={regionId}
+            aria-expanded={false}
             className="pointer-events-auto"
             onClick={() => setExpanded(true)}
             size="xs"
@@ -98,7 +100,21 @@ export function CodeCollapsibleWrapper({
             Expand
           </Button>
         </div>
-      ) : null}
+      ) : (
+        <div className="pointer-events-none sticky bottom-3 z-10 flex justify-center py-2">
+          <Button
+            aria-controls={regionId}
+            aria-expanded={true}
+            className="pointer-events-auto shadow-sm"
+            onClick={() => setExpanded(false)}
+            size="xs"
+            variant="tonal"
+          >
+            <ChevronUpIcon className="size-3.5" />
+            Collapse
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

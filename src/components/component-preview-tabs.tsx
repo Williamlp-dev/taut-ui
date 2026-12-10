@@ -51,7 +51,12 @@ export function ComponentPreviewTabs({
             className="flex h-[450px] w-full justify-center overflow-x-auto overflow-y-auto p-10 [scrollbar-color:transparent_transparent] [scrollbar-gutter:stable_both-edges] [scrollbar-width:thin] data-[align=start]:items-start data-[align=end]:items-end data-[align=center]:items-center max-sm:px-6 focus-within:[scrollbar-color:var(--border)_transparent] hover:[scrollbar-color:var(--border)_transparent]"
             data-align={align}
           >
-            <div data-slot="preview">{component}</div>
+            <div
+              className="flex min-w-0 max-w-full flex-col items-center justify-center"
+              data-slot="preview"
+            >
+              {component}
+            </div>
           </div>
         </div>
         <div

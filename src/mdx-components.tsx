@@ -301,7 +301,7 @@ export const mdxComponents = {
     <ScrollArea className="**:data-[slot=scroll-area-scrollbar]:data-[orientation=horizontal]:mx-2 **:data-[slot=scroll-area-scrollbar]:data-[orientation=vertical]:my-2">
       <pre
         className={cn(
-          "w-max min-w-full px-4 py-4 text-[.8125rem] outline-none has-data-[slot=tabs]:p-0 has-data-highlighted-line:px-0 has-data-line-numbers:px-0",
+          "w-max min-w-full px-4 py-4 text-[.8125rem] outline-none has-data-[slot=tabs]:p-0 has-data-highlighted-line:px-0 has-data-line-numbers:ps-0",
           className,
         )}
         {...props}

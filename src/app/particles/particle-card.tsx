@@ -149,7 +149,11 @@ export async function ParticleCard({
         </>
       }
     >
-      <div data-particle="" data-slot="preview">
+      <div
+        className="flex min-w-0 max-w-full flex-col items-center justify-center"
+        data-particle=""
+        data-slot="preview"
+      >
         <ParticleRenderer name={name} />
       </div>
     </ParticleCardContainer>
