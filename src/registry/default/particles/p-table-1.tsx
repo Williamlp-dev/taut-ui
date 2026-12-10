@@ -34,7 +34,7 @@ export default function Particle() {
             <TableCell className="text-muted-foreground">
               {invoice.method}
             </TableCell>
-            <TableCell className="text-right font-mono">
+            <TableCell className="text-right font-medium tabular-nums">
               {invoice.amount}
             </TableCell>
           </TableRow>
@@ -43,7 +43,9 @@ export default function Particle() {
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>Total</TableCell>
-          <TableCell className="text-right font-mono">$1,200.00</TableCell>
+          <TableCell className="text-right font-semibold tabular-nums">
+            $1,200.00
+          </TableCell>
         </TableRow>
       </TableFooter>
     </Table>

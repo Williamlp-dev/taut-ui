@@ -46,7 +46,7 @@ export default function Particle() {
                       {item.detail}
                     </span>
                   </div>
-                  <span className="shrink-0 font-mono text-muted-foreground text-xs">
+                  <span className="shrink-0 font-medium text-muted-foreground text-xs tabular-nums">
                     {item.time}
                   </span>
                 </div>

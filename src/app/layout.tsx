@@ -38,6 +38,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  interactiveWidget: "resizes-content",
   themeColor: [
     { color: "#ffffff", media: "(prefers-color-scheme: light)" },
     { color: "#141414", media: "(prefers-color-scheme: dark)" },
@@ -50,10 +51,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${fontSans.variable}  ${fontMono.variable} relative bg-sidebar font-sans text-foreground antialiased`}
-      >
+    <html
+      className={`${fontSans.variable} ${fontMono.variable}`}
+      lang="en"
+      suppressHydrationWarning
+    >
+      <body className="relative bg-sidebar font-sans text-foreground antialiased">
         <ThemeProvider>
           <ToastProvider>
             <AnchoredToastProvider>

@@ -44,7 +44,7 @@ export default function Particle() {
                 {index > 0 && <Separator />}
                 <div className="flex items-center justify-between py-2.5 text-sm">
                   <span>{check.label}</span>
-                  <span className="font-mono text-muted-foreground text-xs">
+                  <span className="font-medium text-muted-foreground text-xs tabular-nums">
                     {check.status}
                   </span>
                 </div>

@@ -96,7 +96,7 @@ export default function Particle() {
             {releases.map((release, index) => (
               <div key={release.version}>
                 <div className="flex flex-col gap-0.5 px-6 py-3">
-                  <span className="font-medium font-mono text-foreground text-xs">
+                  <span className="font-semibold text-foreground text-xs tabular-nums">
                     {release.version}
                   </span>
                   <p className="text-muted-foreground text-sm">

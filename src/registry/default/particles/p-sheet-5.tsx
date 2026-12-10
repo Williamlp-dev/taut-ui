@@ -28,7 +28,7 @@ export default function Particle() {
         <SheetPanel>
           <p className="text-muted-foreground text-sm">
             Key fingerprint:{" "}
-            <span className="font-mono text-foreground">
+            <span className="font-semibold text-foreground">
               taut_live_98f2...c41a
             </span>
           </p>

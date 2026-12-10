@@ -44,7 +44,9 @@ export default function Particle() {
               <div key={pkg.name}>
                 {index > 0 && <Separator />}
                 <div className="flex items-center justify-between py-2.5 text-sm">
-                  <span className="font-mono text-foreground">{pkg.name}</span>
+                  <span className="font-medium text-foreground">
+                    {pkg.name}
+                  </span>
                   <Badge size="sm" variant="secondary">
                     {pkg.version}
                   </Badge>

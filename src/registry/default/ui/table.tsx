@@ -125,7 +125,7 @@ export function TableHead({
   return (
     <th
       className={cn(
-        "h-10 whitespace-nowrap px-3.5 text-left align-middle font-medium text-muted-foreground text-xs leading-none has-[[role=checkbox]]:w-px last:has-[[role=checkbox]]:ps-0 first:has-[[role=checkbox]]:pe-0 sm:px-4",
+        "h-10 whitespace-nowrap px-3.5 text-left align-middle font-semibold text-muted-foreground text-xs leading-none has-[[role=checkbox]]:w-px last:has-[[role=checkbox]]:ps-0 first:has-[[role=checkbox]]:pe-0 sm:px-4",
         className,
       )}
       data-slot="table-head"

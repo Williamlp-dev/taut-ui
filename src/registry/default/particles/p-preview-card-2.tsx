@@ -22,7 +22,7 @@ export default function Particle() {
         </PreviewCardTrigger>
         <PreviewCardPopup side="top">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-medium font-mono text-foreground text-xs">
+            <span className="font-semibold text-foreground text-xs">
               @base-ui/react
             </span>
             <Badge size="sm" variant="secondary">

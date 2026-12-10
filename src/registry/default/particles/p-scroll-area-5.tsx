@@ -24,7 +24,7 @@ export default function Particle() {
               className="flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-xs"
               key={`${ep.method}-${ep.path}`}
             >
-              <span className="truncate font-mono text-foreground">
+              <span className="truncate font-medium text-foreground">
                 <span className="me-2 text-muted-foreground">{ep.method}</span>
                 {ep.path}
               </span>

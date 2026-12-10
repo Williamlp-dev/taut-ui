@@ -20,7 +20,7 @@ export default function Particle() {
               className="flex h-24 w-28 shrink-0 flex-col justify-between rounded-2xl bg-muted p-3.5 dark:bg-card"
               key={item.value}
             >
-              <span className="font-mono text-muted-foreground text-xs">
+              <span className="font-semibold text-muted-foreground text-xs tabular-nums">
                 {item.value}
               </span>
               <span className="font-medium text-foreground text-sm">

@@ -38,10 +38,10 @@ export default function Particle() {
                 className="grid grid-cols-[9rem_6.5rem_6.5rem_7.5rem_8rem] gap-3 py-2 text-muted-foreground text-xs"
                 key={row[0]}
               >
-                <span className="font-mono text-foreground">{row[0]}</span>
-                <span className="font-mono">{row[1]}</span>
-                <span className="font-mono">{row[2]}</span>
-                <span className="font-mono">{row[3]}</span>
+                <span className="font-medium text-foreground">{row[0]}</span>
+                <span className="tabular-nums">{row[1]}</span>
+                <span className="tabular-nums">{row[2]}</span>
+                <span className="tabular-nums">{row[3]}</span>
                 <span>{row[4]}</span>
               </div>
             ))}

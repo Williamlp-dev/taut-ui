@@ -50,7 +50,7 @@ export default function Particle() {
         {deployments.map((item) => (
           <TableRow key={item.commit}>
             <TableCell className="font-medium">{item.env}</TableCell>
-            <TableCell className="font-mono text-muted-foreground text-xs">
+            <TableCell className="font-medium text-muted-foreground text-sm">
               {item.branch} ({item.commit})
             </TableCell>
             <TableCell>
@@ -58,7 +58,7 @@ export default function Particle() {
                 {item.status}
               </Badge>
             </TableCell>
-            <TableCell className="text-right font-mono text-muted-foreground">
+            <TableCell className="text-right font-medium text-muted-foreground tabular-nums">
               {item.duration}
             </TableCell>
           </TableRow>
