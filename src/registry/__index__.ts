@@ -197,7 +197,7 @@ export const Index: Record<string, unknown> = {
     name: "menu",
     description: "menu (ui)",
     type: "registry:ui",
-    registryDependencies: ["scroll-area","switch"],
+    registryDependencies: ["ripple","scroll-area","switch"],
     dependencies: ["@base-ui/react","class-variance-authority","lucide-react"],
     files: [{ path: "src/registry/default/ui/menu.tsx", type: "registry:ui" }],
     component: null,
@@ -1084,7 +1084,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["button","card"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-card-2": {
     name: "p-card-2",
@@ -1099,7 +1098,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["card"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-card-3": {
     name: "p-card-3",
@@ -1114,7 +1112,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["badge","card"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-card-4": {
     name: "p-card-4",
@@ -1129,7 +1126,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["button","card"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-card-5": {
     name: "p-card-5",
@@ -1144,7 +1140,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["card"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-card-6": {
     name: "p-card-6",
@@ -1159,7 +1154,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["button","card"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-checkbox-1": {
     name: "p-checkbox-1",
@@ -1528,7 +1522,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["button","empty"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-empty-2": {
     name: "p-empty-2",
@@ -1543,7 +1536,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["button","empty"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-empty-3": {
     name: "p-empty-3",
@@ -1558,7 +1550,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["button","card","empty"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-empty-4": {
     name: "p-empty-4",
@@ -1573,7 +1564,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["button","empty","input"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-field-1": {
     name: "p-field-1",
@@ -2242,7 +2232,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["card","scroll area","separator"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-scroll-area-2": {
     name: "p-scroll-area-2",
@@ -2257,7 +2246,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["card","scroll area"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-scroll-area-3": {
     name: "p-scroll-area-3",
@@ -2272,7 +2260,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["scroll area"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-scroll-area-4": {
     name: "p-scroll-area-4",
@@ -2287,7 +2274,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["card","scroll area"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-scroll-area-5": {
     name: "p-scroll-area-5",
@@ -2302,7 +2288,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["badge","card","scroll area"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-select-1": {
     name: "p-select-1",
@@ -2407,7 +2392,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["separator"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-separator-2": {
     name: "p-separator-2",
@@ -2422,7 +2406,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["card","separator"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-separator-3": {
     name: "p-separator-3",
@@ -2437,7 +2420,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["card","separator"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-sheet-1": {
     name: "p-sheet-1",
@@ -2578,7 +2560,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["skeleton"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-skeleton-2": {
     name: "p-skeleton-2",
@@ -2593,7 +2574,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["skeleton"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-skeleton-3": {
     name: "p-skeleton-3",
@@ -2608,7 +2588,6 @@ export const Index: Record<string, unknown> = {
       return { default: mod.default ?? mod[key] };
     }),
     categories: ["skeleton"],
-    meta: { className: "**:data-[slot=preview]:w-full **:data-[slot=preview]:flex **:data-[slot=preview]:justify-center" },
   },
   "p-slider-1": {
     name: "p-slider-1",
