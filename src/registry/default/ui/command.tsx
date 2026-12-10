@@ -60,7 +60,7 @@ export function CommandDialogViewport({
   return (
     <CommandDialogPrimitive.Viewport
       className={cn(
-        "fixed inset-0 z-50 flex flex-col items-center p-4 sm:p-6 sm:pt-[12dvh]",
+        "fixed inset-0 z-50 flex flex-col items-center overflow-hidden px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-4 sm:p-6 sm:pt-[12dvh]",
         className,
       )}
       data-slot="command-dialog-viewport"
@@ -83,7 +83,7 @@ export function CommandDialogPopup({
       <CommandDialogViewport>
         <CommandDialogPrimitive.Popup
           className={cn(
-            "relative isolate row-start-1 flex max-h-124 min-h-0 w-full min-w-70 max-w-xl origin-center flex-col overflow-hidden rounded-3xl bg-[color-mix(in_oklab,var(--color-popover),var(--color-foreground)_5%)] text-popover-foreground shadow-[0_12px_36px_rgb(0_0_0/0.24),0_2px_8px_rgb(0_0_0/0.12)] outline-none will-change-transform dark:bg-popover",
+            "relative isolate row-start-1 flex max-h-[min(31rem,100%)] min-h-0 w-full min-w-0 max-w-xl origin-center flex-col overflow-hidden rounded-3xl bg-[color-mix(in_oklab,var(--color-popover),var(--color-foreground)_5%)] text-popover-foreground shadow-[0_12px_36px_rgb(0_0_0/0.24),0_2px_8px_rgb(0_0_0/0.12)] outline-none will-change-transform sm:min-w-70 dark:bg-popover",
             "scale-[calc(1-0.05*var(--nested-dialogs))] opacity-[calc(1-var(--nested-dialogs))]",
             "[transition-duration:350ms,150ms,350ms] [transition-property:scale,opacity,translate] [transition-timing-function:linear(0,0.42_6%,0.86_14%,1.06_24%,1.07_32%,1.02_46%,0.995_60%,1),ease-out,linear(0,0.42_6%,0.86_14%,1.06_24%,1.07_32%,1.02_46%,0.995_60%,1)]",
             "data-ending-style:scale-85 data-starting-style:scale-85 data-ending-style:opacity-0 data-starting-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-out motion-reduce:transition-none",
@@ -145,7 +145,7 @@ export function CommandPanel({
   return (
     <div
       className={cn(
-        "relative mx-2 not-has-[+[data-slot=command-footer]]:mb-2 min-h-0 flex-1 overflow-hidden rounded-2xl bg-background text-card-foreground",
+        "relative mx-2 not-has-[+[data-slot=command-footer]]:mb-2 flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-background text-card-foreground",
         className,
       )}
       data-slot="command-panel"
@@ -161,7 +161,7 @@ export function CommandList({
   return (
     <AutocompleteList
       className={cn(
-        "max-h-80 not-empty:scroll-py-1.5 not-empty:p-1.5",
+        "max-h-80 min-h-0 flex-1 not-empty:scroll-py-1.5 not-empty:p-1.5",
         className,
       )}
       data-slot="command-list"
@@ -265,7 +265,7 @@ export function CommandShortcut({
   return (
     <kbd
       className={cn(
-        "ms-auto font-medium font-mono text-xs tracking-widest opacity-72",
+        "ms-auto font-medium text-xs tracking-wider opacity-72",
         className,
       )}
       data-slot="command-shortcut"

@@ -9,7 +9,7 @@ import { Ripple } from "@/registry/default/lib/ripple";
 import { cn } from "@/registry/default/lib/utils";
 
 export const breadcrumbListVariants = cva(
-  "group/breadcrumb-list wrap-break-word flex flex-wrap items-center gap-1 text-muted-foreground text-sm",
+  "group/breadcrumb-list flex max-w-full flex-nowrap items-center gap-0.5 overflow-x-auto text-muted-foreground text-sm [scrollbar-width:none] sm:gap-1 [&::-webkit-scrollbar]:hidden",
   {
     defaultVariants: { variant: "default" },
     variants: {
@@ -26,9 +26,17 @@ export type BreadcrumbListProps = React.ComponentProps<"ol"> &
   VariantProps<typeof breadcrumbListVariants>;
 
 export function Breadcrumb({
+  className,
   ...props
 }: React.ComponentProps<"nav">): React.ReactElement {
-  return <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />;
+  return (
+    <nav
+      aria-label="breadcrumb"
+      className={cn("max-w-full", className)}
+      data-slot="breadcrumb"
+      {...props}
+    />
+  );
 }
 
 export function BreadcrumbList({
@@ -52,7 +60,7 @@ export function BreadcrumbItem({
 }: React.ComponentProps<"li">): React.ReactElement {
   return (
     <li
-      className={cn("inline-flex items-center gap-1", className)}
+      className={cn("inline-flex shrink-0 items-center gap-1", className)}
       data-slot="breadcrumb-item"
       {...props}
     />
@@ -78,13 +86,13 @@ export function BreadcrumbLink({
     children: (
       <>
         <Ripple />
-        <span className="relative z-10 inline-flex items-center gap-1.5">
+        <span className="relative z-10 inline-flex items-center gap-1.5 whitespace-nowrap">
           {resolvedChildren}
         </span>
       </>
     ),
     className: cn(
-      "relative inline-flex h-7 cursor-pointer select-none items-center gap-1.5 overflow-hidden rounded-full px-2.5 text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground",
+      "relative inline-flex h-7 shrink-0 cursor-pointer select-none items-center gap-1.5 overflow-hidden rounded-full px-2 text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground sm:px-2.5",
       "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none",
       "[&_svg:not([class*='size-'])]:size-3.5 [&_svg]:pointer-events-none [&_svg]:shrink-0",
       className,
@@ -107,7 +115,7 @@ export function BreadcrumbPage({
     <span
       aria-current="page"
       className={cn(
-        "inline-flex h-7 items-center gap-1.5 rounded-full bg-secondary px-3 font-medium text-secondary-foreground",
+        "inline-flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-secondary px-2.5 font-medium text-secondary-foreground sm:px-3",
         "in-data-[variant=contained]:bg-primary in-data-[variant=contained]:text-primary-foreground",
         "[&_svg:not([class*='size-'])]:size-3.5 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className,
@@ -127,7 +135,7 @@ export function BreadcrumbSeparator({
     <li
       aria-hidden="true"
       className={cn(
-        "inline-flex items-center text-muted-foreground/50 [&>svg]:size-3.5",
+        "inline-flex shrink-0 items-center text-muted-foreground/50 [&>svg]:size-3.5",
         className,
       )}
       data-slot="breadcrumb-separator"
@@ -147,7 +155,7 @@ export function BreadcrumbEllipsis({
     <span
       aria-hidden="true"
       className={cn(
-        "flex size-7 items-center justify-center rounded-full text-muted-foreground",
+        "flex size-7 shrink-0 items-center justify-center rounded-full text-muted-foreground",
         className,
       )}
       data-slot="breadcrumb-ellipsis"

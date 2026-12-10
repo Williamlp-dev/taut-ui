@@ -50,7 +50,7 @@ export function AlertDialogViewport({
   return (
     <AlertDialogPrimitive.Viewport
       className={cn(
-        "fixed inset-0 z-50 grid grid-rows-1 place-items-center overflow-hidden p-12 max-sm:p-6",
+        "fixed inset-0 z-50 grid grid-rows-[1fr_auto] justify-items-center overflow-hidden pt-12 sm:grid-rows-1 sm:place-items-center sm:p-12",
         className,
       )}
       data-slot="alert-dialog-viewport"
@@ -75,10 +75,12 @@ export function AlertDialogPopup({
       <AlertDialogViewport>
         <AlertDialogPrimitive.Popup
           className={cn(
-            "relative row-start-1 flex max-h-full min-h-0 w-full min-w-70 max-w-lg origin-center flex-col overflow-hidden rounded-3xl bg-popover text-popover-foreground shadow-lg outline-none will-change-transform",
+            "relative row-start-2 flex max-h-full min-h-0 w-full min-w-0 flex-col overflow-hidden bg-popover text-popover-foreground shadow-lg outline-none will-change-transform sm:row-start-1 sm:min-w-70 sm:max-w-lg sm:origin-center sm:rounded-3xl",
+            "max-sm:origin-bottom max-sm:rounded-t-3xl max-sm:rounded-b-none max-sm:pb-[env(safe-area-inset-bottom)]",
             "-translate-y-[calc(0.75rem*var(--nested-dialogs,0))] scale-[calc(1-0.05*var(--nested-dialogs,0))] opacity-[calc(1-0.15*var(--nested-dialogs,0))]",
             "[transition-duration:350ms,150ms,350ms] [transition-property:scale,opacity,translate] [transition-timing-function:linear(0,0.42_6%,0.86_14%,1.06_24%,1.07_32%,1.02_46%,0.995_60%,1),ease-out,linear(0,0.42_6%,0.86_14%,1.06_24%,1.07_32%,1.02_46%,0.995_60%,1)]",
-            "data-ending-style:scale-85 data-starting-style:scale-85 data-ending-style:opacity-0 data-starting-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-out motion-reduce:transition-none",
+            "data-ending-style:opacity-0 data-starting-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-out motion-reduce:transition-none",
+            "max-sm:data-ending-style:translate-y-6 max-sm:data-starting-style:translate-y-6 sm:data-ending-style:scale-85 sm:data-starting-style:scale-85",
             className,
           )}
           data-slot="dialog-popup"

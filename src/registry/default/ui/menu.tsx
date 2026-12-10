@@ -4,6 +4,7 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { cva, type VariantProps } from "class-variance-authority";
 import { CheckIcon, ChevronRightIcon } from "lucide-react";
 import * as React from "react";
+import { Ripple } from "@/registry/default/lib/ripple";
 import { cn } from "@/registry/default/lib/utils";
 import { ScrollArea } from "@/registry/default/ui/scroll-area";
 import { Switch } from "@/registry/default/ui/switch";
@@ -136,22 +137,39 @@ export function MenuItem({
   className,
   inset,
   variant = "default",
+  children,
+  render,
+  disabled,
   ...props
 }: MenuPrimitive.Item.Props & {
   inset?: boolean;
   variant?: "default" | "destructive";
 }): React.ReactElement {
+  const hasRenderElementChildren =
+    React.isValidElement<{ children?: React.ReactNode }>(render) &&
+    render.props.children !== undefined;
+  const resolvedRender = hasRenderElementChildren
+    ? React.cloneElement(render, { children: undefined })
+    : render;
+  const resolvedChildren =
+    children ?? (hasRenderElementChildren ? render.props.children : undefined);
+
   return (
     <MenuPrimitive.Item
       className={cn(
-        "group relative flex min-h-9 pointer-coarse:min-h-10 cursor-default select-none items-center gap-2.5 rounded-lg px-3 py-1.5 font-medium text-sm outline-none transition-[border-radius] duration-350 ease-(--spatial) before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-checked:rounded-xl data-highlighted:rounded-xl data-popup-open:rounded-xl data-inset:ps-9.5 data-[variant=destructive]:text-destructive data-disabled:opacity-38 data-highlighted:before:opacity-8 data-highlighted:active:before:opacity-10 data-highlighted:focus-visible:before:opacity-10 motion-reduce:transition-none [&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:shrink-0",
+        "group relative flex min-h-9 pointer-coarse:min-h-10 cursor-default select-none items-center gap-2.5 overflow-hidden rounded-lg px-3 py-1.5 font-medium text-sm outline-none transition-[border-radius] duration-350 ease-(--spatial) before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-checked:rounded-xl data-highlighted:rounded-xl data-popup-open:rounded-xl data-inset:ps-9.5 data-[variant=destructive]:text-destructive data-disabled:opacity-38 data-highlighted:before:opacity-8 data-highlighted:active:before:opacity-10 data-highlighted:focus-visible:before:opacity-10 motion-reduce:transition-none [&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:shrink-0",
         className,
       )}
       data-inset={inset}
       data-slot="menu-item"
       data-variant={variant}
+      disabled={disabled}
+      render={resolvedRender}
       {...props}
-    />
+    >
+      {resolvedChildren}
+      <Ripple disabled={disabled} hoverOpacity={0} />
+    </MenuPrimitive.Item>
   );
 }
 
@@ -160,23 +178,38 @@ export function MenuLinkItem({
   inset,
   variant = "default",
   closeOnClick = true,
+  children,
+  render,
   ...props
 }: MenuPrimitive.LinkItem.Props & {
   inset?: boolean;
   variant?: "default" | "destructive";
 }): React.ReactElement {
+  const hasRenderElementChildren =
+    React.isValidElement<{ children?: React.ReactNode }>(render) &&
+    render.props.children !== undefined;
+  const resolvedRender = hasRenderElementChildren
+    ? React.cloneElement(render, { children: undefined })
+    : render;
+  const resolvedChildren =
+    children ?? (hasRenderElementChildren ? render.props.children : undefined);
+
   return (
     <MenuPrimitive.LinkItem
       className={cn(
-        "group relative flex min-h-9 pointer-coarse:min-h-10 cursor-default select-none items-center gap-2.5 rounded-lg px-3 py-1.5 font-medium text-sm outline-none transition-[border-radius] duration-350 ease-(--spatial) before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-checked:rounded-xl data-highlighted:rounded-xl data-popup-open:rounded-xl data-inset:ps-9.5 data-[variant=destructive]:text-destructive data-disabled:opacity-38 data-highlighted:before:opacity-8 data-highlighted:active:before:opacity-10 data-highlighted:focus-visible:before:opacity-10 motion-reduce:transition-none [&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:shrink-0",
+        "group relative flex min-h-9 pointer-coarse:min-h-10 cursor-default select-none items-center gap-2.5 overflow-hidden rounded-lg px-3 py-1.5 font-medium text-sm outline-none transition-[border-radius] duration-350 ease-(--spatial) before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-checked:rounded-xl data-highlighted:rounded-xl data-popup-open:rounded-xl data-inset:ps-9.5 data-[variant=destructive]:text-destructive data-disabled:opacity-38 data-highlighted:before:opacity-8 data-highlighted:active:before:opacity-10 data-highlighted:focus-visible:before:opacity-10 motion-reduce:transition-none [&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:shrink-0",
         className,
       )}
       closeOnClick={closeOnClick}
       data-inset={inset}
       data-slot="menu-link-item"
       data-variant={variant}
+      render={resolvedRender}
       {...props}
-    />
+    >
+      {resolvedChildren}
+      <Ripple hoverOpacity={0} />
+    </MenuPrimitive.LinkItem>
   );
 }
 
@@ -200,7 +233,7 @@ export function MenuCheckboxItem({
       <MenuPrimitive.CheckboxItem
         checked={checked}
         className={cn(
-          "group relative flex min-h-9 pointer-coarse:min-h-10 cursor-default select-none items-center justify-between gap-2.5 rounded-lg px-3 py-1.5 font-medium text-sm outline-none transition-[border-radius] duration-350 ease-(--spatial) before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-checked:rounded-xl data-highlighted:rounded-xl data-popup-open:rounded-xl data-inset:ps-9.5 data-[variant=destructive]:text-destructive data-disabled:opacity-38 data-highlighted:before:opacity-8 data-highlighted:active:before:opacity-10 data-highlighted:focus-visible:before:opacity-10 motion-reduce:transition-none [&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:shrink-0",
+          "group relative flex min-h-9 pointer-coarse:min-h-10 cursor-default select-none items-center justify-between gap-2.5 overflow-hidden rounded-lg px-3 py-1.5 font-medium text-sm outline-none transition-[border-radius] duration-350 ease-(--spatial) before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-checked:rounded-xl data-highlighted:rounded-xl data-popup-open:rounded-xl data-inset:ps-9.5 data-[variant=destructive]:text-destructive data-disabled:opacity-38 data-highlighted:before:opacity-8 data-highlighted:active:before:opacity-10 data-highlighted:focus-visible:before:opacity-10 motion-reduce:transition-none [&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:shrink-0",
           className,
         )}
         data-slot="menu-checkbox-item"
@@ -219,6 +252,7 @@ export function MenuCheckboxItem({
           disabled={disabled}
           tabIndex={-1}
         />
+        <Ripple disabled={disabled} hoverOpacity={0} />
       </MenuPrimitive.CheckboxItem>
     );
   }
@@ -227,7 +261,7 @@ export function MenuCheckboxItem({
     <MenuPrimitive.CheckboxItem
       checked={checkedProp}
       className={cn(
-        "group data-checked:text-(color:--menu-sel-fg) relative grid min-h-9 pointer-coarse:min-h-10 cursor-default select-none grid-cols-[1rem_1fr] items-center gap-2.5 rounded-lg px-3 py-1.5 font-medium text-sm outline-none transition-[border-radius] duration-350 ease-(--spatial) before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-checked:rounded-xl data-highlighted:rounded-xl data-popup-open:rounded-xl data-checked:bg-(--menu-sel-bg) data-inset:ps-9.5 data-[variant=destructive]:text-destructive data-disabled:opacity-38 data-highlighted:before:opacity-8 data-highlighted:active:before:opacity-10 data-highlighted:focus-visible:before:opacity-10 motion-reduce:transition-none [&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:shrink-0",
+        "group data-checked:text-(color:--menu-sel-fg) relative grid min-h-9 pointer-coarse:min-h-10 cursor-default select-none grid-cols-[1rem_1fr] items-center gap-2.5 overflow-hidden rounded-lg px-3 py-1.5 font-medium text-sm outline-none transition-[border-radius] duration-350 ease-(--spatial) before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-checked:rounded-xl data-highlighted:rounded-xl data-popup-open:rounded-xl data-checked:bg-(--menu-sel-bg) data-inset:ps-9.5 data-[variant=destructive]:text-destructive data-disabled:opacity-38 data-highlighted:before:opacity-8 data-highlighted:active:before:opacity-10 data-highlighted:focus-visible:before:opacity-10 motion-reduce:transition-none [&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:shrink-0",
         className,
       )}
       data-slot="menu-checkbox-item"
@@ -240,6 +274,7 @@ export function MenuCheckboxItem({
         <CheckIcon aria-hidden="true" />
       </MenuPrimitive.CheckboxItemIndicator>
       <span className="col-start-2">{children}</span>
+      <Ripple disabled={disabled} hoverOpacity={0} />
     </MenuPrimitive.CheckboxItem>
   );
 }
@@ -259,21 +294,24 @@ export function MenuRadioGroup(
 export function MenuRadioItem({
   className,
   children,
+  disabled,
   ...props
 }: MenuPrimitive.RadioItem.Props): React.ReactElement {
   return (
     <MenuPrimitive.RadioItem
       className={cn(
-        "group data-checked:text-(color:--menu-sel-fg) relative grid min-h-9 pointer-coarse:min-h-10 cursor-default select-none grid-cols-[1rem_1fr] items-center gap-2.5 rounded-lg px-3 py-1.5 font-medium text-sm outline-none transition-[border-radius] duration-350 ease-(--spatial) before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-checked:rounded-xl data-highlighted:rounded-xl data-popup-open:rounded-xl data-checked:bg-(--menu-sel-bg) data-inset:ps-9.5 data-[variant=destructive]:text-destructive data-disabled:opacity-38 data-highlighted:before:opacity-8 data-highlighted:active:before:opacity-10 data-highlighted:focus-visible:before:opacity-10 motion-reduce:transition-none [&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:shrink-0",
+        "group data-checked:text-(color:--menu-sel-fg) relative grid min-h-9 pointer-coarse:min-h-10 cursor-default select-none grid-cols-[1rem_1fr] items-center gap-2.5 overflow-hidden rounded-lg px-3 py-1.5 font-medium text-sm outline-none transition-[border-radius] duration-350 ease-(--spatial) before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-checked:rounded-xl data-highlighted:rounded-xl data-popup-open:rounded-xl data-checked:bg-(--menu-sel-bg) data-inset:ps-9.5 data-[variant=destructive]:text-destructive data-disabled:opacity-38 data-highlighted:before:opacity-8 data-highlighted:active:before:opacity-10 data-highlighted:focus-visible:before:opacity-10 motion-reduce:transition-none [&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:shrink-0",
         className,
       )}
       data-slot="menu-radio-item"
+      disabled={disabled}
       {...props}
     >
       <MenuPrimitive.RadioItemIndicator className="col-start-1">
         <CheckIcon aria-hidden="true" />
       </MenuPrimitive.RadioItemIndicator>
       <span className="col-start-2">{children}</span>
+      <Ripple disabled={disabled} hoverOpacity={0} />
     </MenuPrimitive.RadioItem>
   );
 }
@@ -318,7 +356,7 @@ export function MenuShortcut({
   return (
     <kbd
       className={cn(
-        "ms-auto font-medium font-mono text-xs tracking-widest opacity-72",
+        "ms-auto font-medium text-xs tracking-wider opacity-72",
         className,
       )}
       data-slot="menu-shortcut"
@@ -337,6 +375,7 @@ export function MenuSubTrigger({
   className,
   inset,
   children,
+  disabled,
   ...props
 }: MenuPrimitive.SubmenuTrigger.Props & {
   inset?: boolean;
@@ -344,15 +383,17 @@ export function MenuSubTrigger({
   return (
     <MenuPrimitive.SubmenuTrigger
       className={cn(
-        "group data-popup-open:text-(color:--menu-sel-fg) relative flex min-h-9 pointer-coarse:min-h-10 cursor-default select-none items-center gap-2.5 rounded-lg px-3 py-1.5 font-medium text-sm outline-none transition-[border-radius] duration-350 ease-(--spatial) before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-checked:rounded-xl data-highlighted:rounded-xl data-popup-open:rounded-xl data-popup-open:bg-(--menu-sel-bg) data-inset:ps-9.5 data-[variant=destructive]:text-destructive data-disabled:opacity-38 data-highlighted:before:opacity-8 data-highlighted:active:before:opacity-10 data-highlighted:focus-visible:before:opacity-10 motion-reduce:transition-none [&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:shrink-0",
+        "group data-popup-open:text-(color:--menu-sel-fg) relative flex min-h-9 pointer-coarse:min-h-10 cursor-default select-none items-center gap-2.5 overflow-hidden rounded-lg px-3 py-1.5 font-medium text-sm outline-none transition-[border-radius] duration-350 ease-(--spatial) before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-checked:rounded-xl data-highlighted:rounded-xl data-popup-open:rounded-xl data-popup-open:bg-(--menu-sel-bg) data-inset:ps-9.5 data-[variant=destructive]:text-destructive data-disabled:opacity-38 data-highlighted:before:opacity-8 data-highlighted:active:before:opacity-10 data-highlighted:focus-visible:before:opacity-10 motion-reduce:transition-none [&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none [&>svg]:shrink-0",
         className,
       )}
       data-inset={inset}
       data-slot="menu-sub-trigger"
+      disabled={disabled}
       {...props}
     >
       {children}
       <ChevronRightIcon aria-hidden="true" className="ms-auto" />
+      <Ripple disabled={disabled} hoverOpacity={0} />
     </MenuPrimitive.SubmenuTrigger>
   );
 }
